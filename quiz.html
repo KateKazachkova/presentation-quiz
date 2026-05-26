@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Самоперевірка · Створення презентацій та візуального контенту</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@300;400;500;600;700;800&family=Raleway:wght@400;700&family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600&family=Oswald:wght@400;500&family=Lato:wght@400&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#F8F7FC;--sf:#FFFFFF;--sf2:#EEEDF6;--bd:rgba(0,0,0,.08);--bdh:rgba(0,0,0,.15);--tx:#1A1826;--dim:#5A5870;--fnt:#9B97AC}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{background:var(--bg);color:var(--tx);font-family:'Open Sans',sans-serif}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,.045) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0}
+
+/* ── FIXED HEADER ─────────────────── */
+.fhdr{position:fixed;top:0;left:0;right:0;z-index:200;padding:20px 52px 12px;background:linear-gradient(to bottom,var(--bg) 80%,rgba(248,247,252,0));pointer-events:none}
+.fhdr-inner{max-width:1120px;margin:0 auto}
+.fhdr-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--fnt);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--fnt)}
+.hdr-done{font-size:11px;color:var(--fnt)}.hdr-done strong{color:var(--dim);font-weight:600}
+.prog-track{height:2px;background:rgba(0,0,0,.08);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#FF6366,#A78BFA,#F472B6);border-radius:2px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+
+/* ── SLIDER ───────────────────────── */
+.slider-outer{position:fixed;inset:0;overflow:hidden;z-index:1;background:var(--bg)}
+.slider{display:flex;height:100%;transition:transform .55s cubic-bezier(.16,1,.3,1);will-change:transform}
+.page{flex:0 0 100vw;height:100%;overflow-y:auto;overflow-x:hidden;padding:80px 52px 96px;background:var(--bg);scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+.page::-webkit-scrollbar{width:4px}
+.page::-webkit-scrollbar-thumb{background:rgba(0,0,0,.12);border-radius:2px}
+.pcontent{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:0;align-items:start;padding-top:8px}
+.task-eyebrow{grid-column:1/-1;margin-bottom:20px}
+.col-left{min-width:0}
+.col-right{position:sticky;top:84px;min-width:0}
+
+/* ── PAGE GHOST NUMBER ────────────── */
+.pghost{display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,10vw,140px);line-height:1;color:var(--ca,#888);opacity:.06;pointer-events:none;user-select:none;letter-spacing:.02em;text-align:right;margin-top:24px}
+
+/* ── TIP CARD ─────────────────────── */
+.tip-card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:26px 28px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.tip-card-lbl{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ca);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.tip-card-lbl::before{content:'';width:14px;height:1px;background:var(--ca)}
+.tip-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.tip-item:last-child{border-bottom:none;padding-bottom:0}
+.tip-icon{font-size:22px;line-height:1;flex-shrink:0}
+.tip-text{font-size:13.5px;color:var(--dim);line-height:1.55}
+.tip-text strong{color:var(--tx);font-weight:600}
+
+/* ── TASK HEADER ──────────────────── */
+.task-eyebrow{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ca,#888);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.task-eyebrow .tn{background:var(--sf2);border:1px solid var(--bd);padding:3px 10px 2px;border-radius:4px;font-family:'Open Sans',sans-serif;font-weight:700;letter-spacing:.06em}
+.task-eyebrow::after{content:'';flex:1;height:1px;background:var(--bd)}
+.task-title{font-family:'Open Sans',sans-serif;font-weight:800;font-size:clamp(36px,5.2vw,62px);line-height:.95;letter-spacing:-.03em;margin-bottom:20px;transition:opacity .3s}
+.page.done .task-title{opacity:.45}
+.qtext{font-size:15px;line-height:1.72;color:var(--dim);font-weight:300;margin-bottom:28px}
+
+/* ── SECTION LABEL ────────────────── */
+.sec-lbl{margin-bottom:14px}
+.sec-lbl-t{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ca);display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.sec-lbl-t::before{content:'';width:14px;height:1px;background:var(--ca)}
+.sec-lbl p{font-size:12.5px;color:var(--fnt);font-weight:300}
+
+/* ── BUTTONS ──────────────────────── */
+.cactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+button{font-family:'Open Sans',sans-serif;cursor:pointer;border:none;outline:none}
+.btn-rev{font-size:13px;font-weight:500;padding:10px 22px;border-radius:8px;border:1px solid var(--bd)!important;background:var(--sf);color:var(--dim);display:inline-flex;align-items:center;gap:8px;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.btn-rev:hover{background:var(--sf2);border-color:var(--ca)!important;color:var(--ca)}
+.btn-rev .chv{transition:transform .35s cubic-bezier(.34,1.56,.64,1);font-style:normal;font-size:11px}
+.page.open .btn-rev .chv{transform:rotate(180deg)}
+.btn-done{font-size:13px;font-weight:500;padding:10px 22px;border-radius:8px;border:1px solid var(--bd)!important;background:var(--sf);color:var(--fnt);transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.btn-done:hover{border-color:var(--ca)!important;color:var(--ca);background:var(--sf2)}
+.page.done .btn-done{background:var(--sf2);border-color:var(--ca)!important;color:var(--ca)}
+.btn-check{font-size:13px;font-weight:600;padding:10px 24px;border-radius:8px;background:var(--ca);color:#fff;border:1px solid var(--ca)!important;display:inline-flex;align-items:center;gap:8px;transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.btn-check:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ── TASK 1 OPTIONS ────────────────── */
+.t1-opts{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.t1-opt{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;border:1.5px solid var(--bd);background:var(--sf);cursor:pointer;transition:all .22s;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.t1-opt:hover{border-color:var(--ca);background:var(--sf2)}
+.t1-opt.correct{border-color:#34D399;background:rgba(52,211,153,.06)}
+.t1-opt.risky{border-color:#FBBF24;background:rgba(251,191,36,.06)}
+.t1-opt.wrong{border-color:#FF6366;background:rgba(255,99,102,.06)}
+.t1-opt.dim{opacity:.35;pointer-events:none}
+.t1-chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;transition:all .25s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+.t1-opt.correct .t1-chk{background:#34D399;border-color:#34D399;transform:scale(1.1)}
+.t1-opt.risky .t1-chk{background:#FBBF24;border-color:#FBBF24;transform:scale(1.1)}
+.t1-opt.wrong .t1-chk{background:#FF6366;border-color:#FF6366;transform:scale(1.1)}
+.t1-opt-body{flex:1;min-width:0}
+.t1-opt-title{font-size:13.5px;font-weight:600;color:var(--tx)}
+.t1-opt-sub{font-size:11.5px;color:var(--fnt);margin-top:2px}
+.t1-feedback{margin-top:14px;border-radius:10px;padding:13px 16px;font-size:13.5px;line-height:1.65;animation:fi .3s ease}
+.t1-feedback.fb-ok{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#1a5c40}
+.t1-feedback.fb-warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#7a5200}
+.t1-feedback.fb-err{background:rgba(255,99,102,.1);border:1px solid rgba(255,99,102,.3);color:#7a1818}
+
+/* ── TASK 7 MULTISELECT ───────────── */
+.t7-opts{display:flex;flex-direction:column;gap:7px;margin-top:22px}
+.t7-opt{display:flex;align-items:flex-start;gap:13px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--bd);background:var(--sf);cursor:pointer;transition:all .22s;box-shadow:0 1px 4px rgba(0,0,0,.05);user-select:none}
+.t7-opt:hover{border-color:var(--ca);background:var(--sf2)}
+.t7-opt.sel{border-color:var(--ca);background:var(--sf2)}
+.t7-opt.r-ok{border-color:#34D399!important;background:rgba(52,211,153,.06)!important}
+.t7-opt.r-miss{border-color:#FBBF24!important;background:rgba(251,191,36,.06)!important}
+.t7-opt.r-bad{border-color:#FF6366!important;background:rgba(255,99,102,.06)!important}
+.t7-chk{width:18px;height:18px;border-radius:4px;border:2px solid var(--bd);flex-shrink:0;transition:all .22s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;margin-top:1px}
+.t7-opt.sel .t7-chk{background:var(--ca);border-color:var(--ca);transform:scale(1.1)}
+.t7-opt.r-ok .t7-chk{background:#34D399;border-color:#34D399;transform:scale(1.1)}
+.t7-opt.r-miss .t7-chk{background:#FBBF24;border-color:#FBBF24}
+.t7-opt.r-bad .t7-chk{background:#FF6366;border-color:#FF6366;transform:scale(1.1)}
+.t7-opt-text{font-size:13.5px;font-weight:500;color:var(--tx);line-height:1.4}
+.t7-score{margin-top:14px;border-radius:10px;padding:13px 16px;font-size:13.5px;line-height:1.65;animation:fi .3s ease;display:none}
+.t7-score.s-ok{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#1a5c40}
+.t7-score.s-warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#7a5200}
+.t7-score.s-err{background:rgba(255,99,102,.1);border:1px solid rgba(255,99,102,.3);color:#7a1818}
+
+/* ── ANSWER PANEL ─────────────────── */
+.ans-wrap{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.16,1,.3,1)}
+.page.open .ans-wrap{max-height:900px}
+.ans-inner{margin-top:20px;background:var(--sf);border:1px solid var(--bd);border-left:3px solid var(--ca);border-radius:10px;padding:20px 24px 22px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ans-badge{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ca);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.ans-badge::before{content:'';width:14px;height:1px;background:var(--ca)}
+.ans-text{font-size:14px;line-height:1.78;color:#4A4860}
+.ans-text p+p{margin-top:10px}
+.ans-text ol,.ans-text ul{padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.ans-text strong{color:#1A1826;font-weight:600}
+
+/* ── FIXED NAV ────────────────────── */
+.fnav{position:fixed;bottom:0;left:0;right:0;z-index:200;padding:0 52px 28px;background:linear-gradient(to top,var(--bg) 75%,rgba(248,247,252,0))}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1120px;margin:0 auto}
+.nav-btn{font-size:13px;font-weight:500;padding:10px 24px;border-radius:9px;border:1px solid var(--bd)!important;background:var(--sf);color:var(--dim);display:flex;align-items:center;gap:8px;transition:all .2s;min-width:110px;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.nav-btn:hover:not(:disabled){background:var(--sf2);border-color:var(--bdh)!important;color:var(--tx)}
+.nav-btn:disabled{opacity:.28;cursor:not-allowed}
+.nav-center{display:flex;flex-direction:column;align-items:center;gap:8px}
+.nav-num{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.08em;color:var(--fnt);display:flex;align-items:baseline;gap:2px}
+.nav-num .cur{color:var(--dim);font-size:22px}
+.nav-dots{display:flex;gap:6px;align-items:center}
+.ndot{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.15);transition:all .35s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
+.ndot:hover{background:rgba(0,0,0,.3);transform:scale(1.3)}
+.ndot.cur-dot{width:22px;border-radius:3px;background:var(--dim)}
+.ndot.done-dot{background:#34D399}
+.ndot.cur-dot.done-dot{background:#34D399;width:22px}
+
+/* ═══════════════════════════════════
+   TASK 2 – SLIDE EDITOR
+═══════════════════════════════════ */
+.slide-stage{background:#fff;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;aspect-ratio:16/9;max-height:280px;width:100%;display:grid;grid-template-rows:auto 1fr;padding:4% 4% 3%;position:relative;transition:box-shadow .4s,outline .4s;margin-bottom:14px}
+.slide-stage.all-fixed{box-shadow:0 8px 40px rgba(96,165,250,.4);outline:2px solid #60A5FA;outline-offset:2px}
+.s-hdr{margin-bottom:5%}
+.s-title{font-weight:700;color:#1a1a2e;line-height:1.2;transition:font-size .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-row{display:grid;grid-template-columns:1fr 36%;gap:3%;overflow:hidden}
+.s-text{display:flex;flex-direction:column;gap:2px;overflow:hidden;transition:font-size .12s;color:#2d2d2d;line-height:1.5}
+.s-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-line.gone{display:none}
+.s-photo{border-radius:4px;background:linear-gradient(135deg,#ddd,#bbb);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.s-photo-icon{font-size:200%;opacity:.3}
+.s-wm{position:absolute;bottom:6px;right:6px;font-size:7px;color:rgba(0,0,0,.5);background:rgba(255,255,255,.85);padding:2px 5px;border-radius:2px;transition:opacity .4s,transform .4s}
+.s-photo.clean{background:linear-gradient(135deg,#667eea,#764ba2)}
+.s-photo.clean .s-photo-icon{opacity:.7;filter:brightness(10)}
+.s-wm.gone{opacity:0;transform:scale(.8)}
+.score-box{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:12px 16px;display:flex;align-items:center;gap:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.score-big{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;letter-spacing:.05em;white-space:nowrap;transition:color .3s}
+.s0{color:var(--fnt)}.s1{color:#FF6366}.s2{color:#FB923C}.s3{color:#FBBF24}.s4{color:#34D399}
+.score-r{flex:1}
+.score-sub{font-size:12px;color:var(--dim);margin-bottom:6px}
+.score-dots{display:flex;gap:6px;margin-bottom:5px}
+.sdot{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.1);transition:all .4s cubic-bezier(.34,1.56,.64,1)}
+.sdot.lit{background:#34D399;box-shadow:0 0 8px rgba(52,211,153,.5);transform:scale(1.2)}
+.score-msg{font-size:11.5px;font-style:italic;color:var(--fnt)}
+.ctrls-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.ctrl{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:12px 14px;transition:border-color .3s;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.ctrl.ok{border-color:rgba(96,165,250,.4)}
+.ctrl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ctrl-lbl{font-size:11.5px;font-weight:500;color:var(--dim)}
+.ctrl-st{font-size:11px;font-weight:600;display:flex;align-items:center;gap:3px;transition:all .25s}
+.ctrl-st.bad{color:#FF6366}.ctrl-st.good{color:#34D399}
+.ctrl-val{font-size:12.5px;font-weight:700;color:var(--tx);margin-bottom:7px}
+.range-hint{display:flex;justify-content:space-between;margin-top:3px}
+.range-hint span{font-size:9.5px;color:var(--fnt)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;outline:none;cursor:pointer;background:rgba(0,0,0,.1)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#60A5FA;border:2px solid var(--sf2);box-shadow:0 0 0 2px #60A5FA;cursor:pointer;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.25)}
+.tgl-wrap{display:flex;align-items:center;gap:10px;margin-top:4px}
+.tgl-btn{font-size:12px;font-weight:500;padding:6px 14px;border-radius:6px;border:1px solid var(--bd)!important;background:var(--sf2);color:var(--dim);transition:all .2s}
+.tgl-btn:hover{background:var(--bd);color:var(--tx)}
+.tgl-btn.on{background:rgba(96,165,250,.15);border-color:rgba(96,165,250,.4)!important;color:#60A5FA}
+.tgl-desc{font-size:11px;color:var(--fnt)}
+
+/* ═══════════════════════════════════
+   TASK 3 – COLOR PICKER
+═══════════════════════════════════ */
+.t3-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.t3-pickers{display:flex;flex-direction:column;gap:9px}
+.cpi{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.cpi-pct{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--dim);min-width:28px}
+.cpi-name{font-size:12px;color:var(--dim);font-weight:500;flex:1}
+.cpi-hex{font-size:10px;color:var(--fnt);font-family:monospace}
+input[type=color]{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:6px;border:none;padding:0;cursor:pointer;background:none}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:none;border-radius:5px}
+.reset-btn{font-size:11.5px;font-weight:500;padding:7px 14px;border-radius:7px;border:1px solid var(--bd)!important;background:var(--sf);color:var(--fnt);transition:all .2s;align-self:flex-start;margin-top:2px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.reset-btn:hover{background:var(--sf2);color:var(--dim)}
+.t3-presets{margin-top:14px}
+.t3-preset-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fnt);margin-bottom:8px}
+.t3-preset-list{display:flex;flex-wrap:wrap;gap:6px}
+.t3-pre-btn{font-size:11.5px;font-weight:500;padding:6px 12px;border-radius:7px;border:1px solid var(--bd)!important;background:var(--sf);color:var(--dim);display:flex;align-items:center;gap:7px;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:pointer}
+.t3-pre-btn:hover{background:var(--sf2);border-color:var(--bdh)!important}
+.t3-pre-swatch{display:flex;gap:2px;flex-shrink:0}
+.t3-pre-swatch span{width:8px;height:14px;border-radius:2px;display:block}
+.t3-check-fb{margin-top:14px;border-radius:10px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 1px 4px rgba(0,0,0,.06);animation:fi .3s ease}
+.t3ci{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;font-size:13px;line-height:1.5;border-bottom:1px solid var(--bd)}
+.t3ci:last-child{border-bottom:none}
+.t3ci-ico{font-size:15px;flex-shrink:0;line-height:1.3}
+.t3ci.ok{background:rgba(52,211,153,.06)}.t3ci.warn{background:rgba(251,191,36,.06)}.t3ci.err{background:rgba(255,99,102,.06)}
+.t3-slide{border-radius:10px;overflow:hidden;aspect-ratio:16/9;max-height:280px;width:100%;box-shadow:0 6px 28px rgba(0,0,0,.15),0 0 0 1px rgba(0,0,0,.07);position:relative;display:flex;flex-direction:row}
+.t3-bg{position:absolute;inset:0;transition:background .35s}
+.t3-hdr{position:relative;z-index:1;width:34%;padding:9% 7% 8%;display:flex;flex-direction:column;transition:background .35s;flex-shrink:0;border-right:1px solid rgba(255,255,255,.1)}
+.t3-ovl{font-size:6px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.45;color:#fff;margin-bottom:9%}
+.t3-htitle{font-size:13px;font-weight:800;line-height:1.2;transition:color .35s;color:#fff;margin-bottom:auto}
+.t3-hsub{font-size:7px;opacity:.55;transition:color .35s;color:#fff;margin-bottom:6%}
+.t3-cta{align-self:flex-start;font-size:7.5px;font-weight:700;padding:4% 9%;border-radius:3px;transition:all .35s;cursor:default;letter-spacing:.02em}
+.t3-stats{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;padding:6% 8%;gap:3%}
+.t3-stat{display:flex;align-items:center;gap:5%;padding:3% 0;border-bottom:1px solid rgba(128,128,128,.12)}
+.t3-stat:last-child{border-bottom:none}
+.t3-snum{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;transition:color .35s;flex-shrink:0;min-width:52px;letter-spacing:.03em}
+.t3-mlbl{font-size:8px;line-height:1.4;transition:color .35s;opacity:.8}
+
+/* ═══════════════════════════════════
+   TASK 5 – FONT PICKER
+═══════════════════════════════════ */
+.t5-selectors{display:flex;flex-direction:column;gap:10px}
+.fsi{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.fsi-lbl{font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--fnt);margin-bottom:8px;display:block}
+.sel-wrap{position:relative}
+.sel-wrap::after{content:'▾';position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--fnt);font-size:11px;pointer-events:none}
+select{width:100%;background:var(--sf);border:1px solid var(--bd)!important;border-radius:6px;color:var(--tx);font-family:'Open Sans',sans-serif;font-size:13px;padding:8px 28px 8px 12px;cursor:pointer;-webkit-appearance:none;appearance:none;outline:none;transition:border-color .2s}
+select:hover{border-color:rgba(52,211,153,.4)!important}
+select option{background:var(--sf);color:var(--tx)}
+.fp-box{background:#fff;border-radius:12px;padding:26px 30px 24px;box-shadow:0 3px 18px rgba(0,0,0,.09),0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.fp-lbl{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ca,#34D399);margin-bottom:18px;display:flex;align-items:center;gap:6px}
+.fp-lbl::before{content:'';width:14px;height:1px;background:var(--ca,#34D399)}
+.fp-h{font-size:28px;font-weight:700;color:#1a1a2e;line-height:1.15;margin-bottom:14px;transition:font-family .3s}
+.fp-div{height:1px;background:rgba(0,0,0,.07);margin-bottom:14px}
+.fp-b{font-size:14px;color:#4a4860;line-height:1.7;transition:font-family .3s}
+.font-note{font-size:12px;color:var(--fnt);font-style:italic;margin-top:18px;padding-top:16px;border-top:1px solid var(--bd);transition:color .3s;line-height:1.4}
+.font-note.good{color:#34D399}
+
+/* ── CONFETTI + CELEBRATION ────────── */
+#cv{position:fixed;inset:0;pointer-events:none;z-index:9000}
+.celeb{position:fixed;inset:0;background:rgba(248,247,252,.96);z-index:9001;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;backdrop-filter:blur(8px)}
+.celeb.show{display:flex;animation:fi .4s ease forwards}
+@keyframes fi{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.c-emoji{font-size:52px;margin-bottom:20px;animation:pp .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes pp{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.c-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,12vw,88px);line-height:.95;letter-spacing:.03em;margin-bottom:12px;background:linear-gradient(135deg,#FF6366,#A78BFA,#F472B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.c-sub{font-size:15px;color:var(--dim);font-weight:300;margin-bottom:32px}
+.c-close{font-size:13px;font-weight:500;padding:11px 26px;border-radius:8px;border:1px solid var(--bd)!important;background:var(--sf);color:var(--tx);transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.c-close:hover{background:var(--sf2)}
+
+/* ── TABLET ───────────────────────── */
+@media(max-width:900px){
+  .pcontent{grid-template-columns:1fr;gap:36px}
+  .col-right{position:relative;top:0}
+}
+/* ── MOBILE ────────────────────────── */
+@media(max-width:640px){
+  .fhdr,.fnav{padding-left:20px;padding-right:20px}
+  .page{padding:76px 20px 96px}
+  .ctrls-grid,.t3-layout,.t5-layout{grid-template-columns:1fr}
+  .nav-btn{min-width:80px;padding:9px 14px;font-size:12px}
+  .pghost{font-size:80px}
+}
+  </style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div class="celeb" id="celeb">
+  <div class="c-emoji">🎉</div>
+  <div class="c-title">Чудово!</div>
+  <p class="c-sub">Ви виконали всі 7 завдань.<br>Готові до будь-якої презентації!</p>
+  <button class="c-close" onclick="document.getElementById('celeb').classList.remove('show')">Повернутися</button>
+</div>
+
+<div class="fhdr">
+  <div class="fhdr-inner">
+    <div class="fhdr-row">
+      <div class="eyebrow">Самоперевірка · Створення презентацій та візуального контенту</div>
+      <div class="hdr-done">Виконано: <strong id="pdone">0</strong> / 7</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="pfill"></div></div>
+  </div>
+</div>
+
+<div class="slider-outer">
+  <div class="slider" id="slider"></div>
+</div>
+
+<div class="fnav">
+  <div class="nav-inner">
+    <button class="nav-btn" id="nbprev" onclick="go(-1)" disabled>← Назад</button>
+    <div class="nav-center">
+      <div class="nav-num"><span class="cur" id="nc">01</span><span style="color:var(--fnt);margin:0 2px">/</span><span>07</span></div>
+      <div class="nav-dots" id="ndots"></div>
+    </div>
+    <button class="nav-btn" id="nbnext" onclick="go(1)">Далі →</button>
+  </div>
+</div>
+
+<script>
+const TASKS=[
+ {id:1,ca:'#FF6366',title:'Вибір інструменту',qt:'Ситуація',
+  q:'Понеділок, 9:45 ранку. За 30 хвилин — стендап команди з 8 колег. Лід написав у Slack: «Зроби 5 слайдів по результатах спринту». Корпоративного шаблону немає. Є особистий ноутбук із PowerPoint 2016, стабільний Wi-Fi і доступ до Google-акаунта. Презентація потрібна лише для показу на екрані — нікуди не надсилається. Який інструмент оберете і чому?',
+  a:`<p><strong>Google Slides</strong> або <strong>Canva</strong> — оптимальний вибір за умов обмеженого часу.</p><ul style="margin-top:10px"><li><strong>Google Slides</strong> — відкривається в браузері, не потребує встановлення, десятки безкоштовних шаблонів, автозбереження.</li><li><strong>Canva</strong> — якщо важливий зовнішній вигляд: 1000+ шаблонів, drag-and-drop, теж у браузері.</li><li><strong>PowerPoint 2016</strong> — лише якщо є готовий корпоративний шаблон, інакше втратите час на налаштування.</li></ul><p style="margin-top:10px;color:#6E6A80">Головний критерій: <strong>швидкість старту</strong>, а не функціональність.</p>`},
+ {id:2,ca:'#60A5FA',title:'Аудит слайда',qt:'Інтерактив',ix:'t2',
+  q:'Виправте слайд: заголовок 14pt, 12 рядків тексту 12pt, стокове фото з водяним знаком. Використовуйте повзунки нижче.',
+  a:`<ol><li>Заголовок 14pt — занадто малий, має бути <strong>28–36pt</strong>.</li><li>Основний текст 12pt — нечитабельний з відстані, мінімум <strong>18pt</strong>.</li><li>12 рядків без абзаців — порушення правила «1 слайд = 1 ідея».</li><li>Фото з водяним знаком — непрофесійно, використовуйте Unsplash, Pexels.</li></ol><p style="margin-top:10px;color:#6E6A80">Додатково: відсутність візуальної ієрархії.</p>`},
+ {id:3,ca:'#FBBF24',title:'Кольорова палітра',qt:'Інтерактив',ix:'t3',
+  q:'Створіть презентацію для фінтех-компанії. Підберіть 3 кольори за правилом 60-30-10 і подивіться результат.',
+  a:`<ul><li><strong>60% — фон (#F5F5F5)</strong> — чистота і легкість сприйняття.</li><li><strong>30% — темно-синій (#1A365D)</strong> — довіра та стабільність.</li><li><strong>10% — зелений (#27AE60)</strong> — акцент, зростання та успіх.</li></ul>`},
+ {id:4,ca:'#A78BFA',title:'Тип інфографіки',qt:'Завдання',
+  q:'Вам потрібно показати, як змінювалась кількість користувачів сервісу за 12 місяців по 5 регіонах. Який тип інфографіки оберете?',
+  a:`<p><strong>Line chart</strong> — динаміка за 12 місяців, кожен регіон — окрема лінія.</p><ul style="margin-top:10px"><li><strong>Альтернатива:</strong> grouped bar chart для порівняння регіонів по місяцях.</li><li><strong>Heatmap на карті</strong> — якщо важливий географічний розподіл.</li></ul>`},
+ {id:5,ca:'#34D399',title:'Шрифтова пара',qt:'Інтерактив',ix:'t5',
+  q:'Оберіть шрифтову пару для освітнього стартапу. Скористайтеся конструктором нижче.',
+  a:`<ul><li><strong>Заголовки — Raleway</strong> — геометричний sans-serif, підходить для EdTech.</li><li><strong>Основний текст — Lato</strong> — нейтральний, висока читабельність.</li></ul><p style="margin-top:10px">Контраст — за рахунок ваги: Raleway Bold + Lato Regular. Обидва — Google Fonts.</p>`},
+ {id:6,ca:'#FB923C',title:'Реструктуризація слайда',qt:'Завдання',
+  q:'На одному слайді: 3 графіки (виручка, клієнти, NPS), таблиця з 8 рядками та 2 абзаци тексту. Як виправити?',
+  a:`<p>Розбити на 3–4 окремих слайди:</p><ol style="margin-top:10px"><li><strong>«Виручка 2024»</strong> — один графік + ключова цифра.</li><li><strong>«Зростання клієнтів»</strong> — другий графік + 1–2 речення.</li><li><strong>«NPS»</strong> — третій графік + тренд.</li><li><strong>«Деталі»</strong> — таблиця окремо. Текст → нотатки спікера.</li></ol>`},
+ {id:7,ca:'#F472B6',title:'Адаптація в handout',qt:'Завдання',
+  q:'Вашу презентацію з 15 слайдів просять надіслати колегам. Що змінити, щоб вона працювала як самостійний документ?',
+  a:`<ol><li>Додати нотатки спікера або текстовий контекст під кожним слайдом.</li><li>Замінити «тизерні» заголовки на інформативні: «Виручка зросла на 40% у Q3».</li><li>Додати посилання на джерела.</li><li>Перевірити графіки — додати підписи та анотації.</li><li>Додати зміст або нумерацію слайдів.</li></ol>`}
+];
+
+const LINES=['Мозок обробляє зображення за 13 мілісекунд','Текст без картинок запам\'ятовується лише на 10%','З візуальним підкріпленням — 65% інформації через 3 дні','Кольорові матеріали читають на 80% охочіше','Ліва півкуля аналізує текст — права сприймає образи','Людина читає весь слайд за 3–5 секунд до виступу','Понад 40 слів на слайді викликає когнітивне перевантаження','Контраст тексту і фону підвищує засвоєння на 40%','Рух і анімація привертають увагу рефлекторно','Шрифт від 24pt вдвічі легше читати з відстані 3м','Дані у вигляді графіка засвоюються на 43% краще','Пам\'ять знижується після 20 хвилин без перерви'];
+
+const S=JSON.parse(localStorage.getItem('pres-q5')||'{}');
+const sv=()=>localStorage.setItem('pres-q5',JSON.stringify(S));
+
+/* BUILD INTERACTIVE BLOCKS */
+function t2LeftHTML(){
+  return `<div class="ctrls-grid" style="margin-top:22px">
+    <div class="ctrl" id="tc1"><div class="ctrl-head"><span class="ctrl-lbl">Розмір заголовка</span><span class="ctrl-st" id="ts1" style="display:none"></span></div><div class="ctrl-val" id="tv1">14px</div><input type="range" id="tr1" min="10" max="40" value="14" oninput="t2u()"></div>
+    <div class="ctrl" id="tc2"><div class="ctrl-head"><span class="ctrl-lbl">Розмір тексту</span><span class="ctrl-st" id="ts2" style="display:none"></span></div><div class="ctrl-val" id="tv2">12px</div><input type="range" id="tr2" min="10" max="24" value="12" oninput="t2u()"></div>
+    <div class="ctrl" id="tc3"><div class="ctrl-head"><span class="ctrl-lbl">Кількість рядків</span><span class="ctrl-st" id="ts3" style="display:none"></span></div><div class="ctrl-val" id="tv3">12 рядків</div><input type="range" id="tr3" min="2" max="12" value="12" oninput="t2u()"></div>
+    <div class="ctrl" id="tc4"><div class="ctrl-head"><span class="ctrl-lbl">Фото</span><span class="ctrl-st" id="ts4" style="display:none"></span></div><div class="tgl-wrap"><button class="tgl-btn" id="twb" onclick="t2wm()">Замінити фото</button><span class="tgl-desc" id="twd">стокове з вотермарком</span></div></div>
+  </div>
+  <div class="score-box" id="t2score" style="display:none;margin-top:14px;margin-bottom:0">
+    <div class="score-big s0" id="scn">0/4</div>
+    <div class="score-r">
+      <div class="score-sub">помилок виправлено</div>
+      <div class="score-dots">${[0,1,2,3].map(i=>`<div class="sdot" id="sd${i}"></div>`).join('')}</div>
+      <div class="score-msg" id="scm">Рухайте повзунки і натисніть ще раз</div>
+    </div>
+  </div>`;}
+
+function t3LeftHTML(){
+  const presets=[
+    {name:'Фінтех',  c:['#F5F5F5','#1A365D','#27AE60']},
+    {name:'Освіта',  c:['#FAFAFA', '#2C3E50','#E74C3C']},
+    {name:'Стартап', c:['#F0F4FF', '#1E3A8A','#F97316']},
+    {name:'Медіа',   c:['#FAF5FF', '#5B21B6','#EC4899']},
+  ];
+  return `<div class="t3-pickers" style="margin-top:22px">
+    <div class="cpi"><input type="color" id="cp1" value="#F5F5F5" oninput="t3u()"><span class="cpi-pct">60%</span><span class="cpi-name">Фон</span><span class="cpi-hex" id="ch1">#F5F5F5</span></div>
+    <div class="cpi"><input type="color" id="cp2" value="#1A365D" oninput="t3u()"><span class="cpi-pct">30%</span><span class="cpi-name">Основний</span><span class="cpi-hex" id="ch2">#1A365D</span></div>
+    <div class="cpi"><input type="color" id="cp3" value="#27AE60" oninput="t3u()"><span class="cpi-pct">10%</span><span class="cpi-name">Акцент</span><span class="cpi-hex" id="ch3">#27AE60</span></div>
+    <div class="t3-presets">
+      <div class="t3-preset-lbl">Готові палітри</div>
+      <div class="t3-preset-list">
+        ${presets.map(p=>`<button class="t3-pre-btn" onclick="t3preset('${p.c[0]}','${p.c[1]}','${p.c[2]}')"><div class="t3-pre-swatch">${p.c.map(c=>`<span style="background:${c}"></span>`).join('')}</div>${p.name}</button>`).join('')}
+      </div>
+    </div>
+    <button class="reset-btn" onclick="t3rst()" style="margin-top:12px">↺ Скинути до прикладу</button>
+    <div class="t3-check-fb" id="t3fb" style="display:none"></div>
+  </div>`;}
+
+function ixHTML(t){
+  if(t.ix==='t2') return `
+    <div class="slide-stage" id="t2slide"><div class="s-hdr"><div class="s-title" id="st">Як мозок сприймає слайди</div></div><div class="s-row"><div class="s-text" id="stxt">${LINES.map((l,i)=>`<div class="s-line" id="sl${i}">${l}</div>`).join('')}</div><div class="s-photo" id="sph"><span class="s-photo-icon">🖼️</span><div class="s-wm" id="swm">© Shutterstock</div></div></div></div>`;
+
+  if(t.ix==='t3') return `
+    <div class="t3-slide"><div class="t3-bg" id="t3bg"></div><div class="t3-hdr" id="t3hdr"><div class="t3-ovl" id="t3ovl">ДАНІ · ДИЗАЙН</div><div class="t3-htitle" id="t3ht">Сила гарної презентації</div><div class="t3-hsub" id="t3hs">Prezi Research · SlideGenius · 2023</div><div class="t3-cta" id="t3cta">Читати →</div></div><div class="t3-stats"><div class="t3-stat"><div class="t3-snum" id="tb1">91%</div><div class="t3-mlbl" id="tm1">рішень ухвалюють після переконливого виступу</div></div><div class="t3-stat"><div class="t3-snum" id="tb2">65%</div><div class="t3-mlbl" id="tm2">інформації запам'ятовують з візуалізацією</div></div><div class="t3-stat"><div class="t3-snum" id="tb3">79%</div><div class="t3-mlbl" id="tm3">відволікаються без якісного дизайну слайдів</div></div></div></div>`;
+
+  if(t.ix==='t5') return `
+    <div class="fp-box" style="margin-top:20px">
+      <div class="fp-lbl">Прев'ю шрифтової пари</div>
+      <div class="fp-h" id="fph">Освітній Стартап</div>
+      <div class="fp-div"></div>
+      <div class="fp-b" id="fpb">Навчання, що надихає. Платформа для нового покоління — зручна, сучасна та ефективна для кожного учня.</div>
+      <div class="font-note good" id="fnote">Класика EdTech: геометрія + нейтральний ✓</div>
+    </div>`;
+  return '';
+}
+
+/* TASK 5 LEFT */
+function t5LeftHTML(){
+  const TF=['Raleway','Playfair Display','Montserrat','Oswald','DM Sans'];
+  const BF=['Lato','Nunito','Montserrat','DM Sans','Raleway'];
+  const ot=(f,s)=>`<option value="${f}"${s===f?' selected':''}>${f}</option>`;
+  const pairs=[
+    {id:'rl',h:'Raleway',         b:'Lato',           sub:'Геометрія + нейтральний'},
+    {id:'ol',h:'Oswald',          b:'Lato',           sub:'Конденсований + читабельний'},
+    {id:'pn',h:'Playfair Display',b:'Nunito',         sub:'Класичний + м\'який'},
+    {id:'dd',h:'DM Sans',         b:'Lato',           sub:'Два нейтральних'},
+  ];
+  return `<div class="t5-selectors" style="margin-top:22px">
+    <div class="fsi"><span class="fsi-lbl">Заголовок</span><div class="sel-wrap"><select id="t5h" onchange="t5u()">${TF.map(f=>ot(f,'Raleway')).join('')}</select></div></div>
+    <div class="fsi"><span class="fsi-lbl">Основний текст</span><div class="sel-wrap"><select id="t5b" onchange="t5u()">${BF.map(f=>ot(f,'Lato')).join('')}</select></div></div>
+  </div>
+  <div class="t1-opts" id="t5opts" style="margin-top:18px">${pairs.map(p=>`<div class="t1-opt" data-id="${p.id}" onclick="t5pick('${p.id}')"><div class="t1-chk" id="t5chk-${p.id}"></div><div class="t1-opt-body"><div class="t1-opt-title"><span style="font-family:'${p.h}',sans-serif;font-weight:700">${p.h}</span><span style="color:var(--fnt);font-weight:400;font-size:12px"> + </span><span style="font-family:'${p.b}',sans-serif;font-weight:400">${p.b}</span></div><div class="t1-opt-sub">${p.sub}</div></div></div>`).join('')}</div>
+  <div class="t1-feedback" id="t5fb" style="display:none"></div>`;}
+
+/* TASK 1 */
+const T1DATA={
+  gs:{type:'ok', msg:'✅ <strong>Відмінний вибір!</strong> Відкривається в браузері за секунди, автозбереження, 100+ шаблонів — нічого встановлювати. Ідеально для 30 хвилин без підготовки.'},
+  cv:{type:'ok', msg:'✅ <strong>Теж правильно!</strong> 1000+ шаблонів, drag-and-drop, працює в браузері. Дає трохи кращий дизайн, але потребує хвилини на орієнтацію — якщо не знайомі.'},
+  pp:{type:'warn',msg:'⚠️ <strong>Ризикований варіант.</strong> Без готового шаблону витратите 15+ хвилин на оформлення. Підходить лише якщо ви дуже добре знаєте PowerPoint і маєте власний шаблон.'},
+  kn:{type:'err', msg:'❌ <strong>Не підходить.</strong> Keynote — тільки macOS / iOS. На ноутбуці з Windows і PowerPoint 2016 цей інструмент просто не запуститься.'}
+};
+function t1OptsHTML(){
+  const opts=[
+    {id:'gs',icon:'🌐',title:'Google Slides',sub:'Браузер, Google-акаунт вже є'},
+    {id:'cv',icon:'🎨',title:'Canva',sub:'Браузер, 1000+ безкоштовних шаблонів'},
+    {id:'pp',icon:'💻',title:'PowerPoint 2016',sub:'Вже встановлений на ноутбуці'},
+    {id:'kn',icon:'🍎',title:'Keynote',sub:'Apple, безкоштовний через iCloud'},
+  ];
+  return `<div class="t1-opts" id="t1opts">${opts.map(o=>`<div class="t1-opt" data-id="${o.id}" onclick="t1pick('${o.id}')"><div class="t1-chk" id="t1chk-${o.id}"></div><div class="t1-opt-body"><div class="t1-opt-title">${o.icon} ${o.title}</div><div class="t1-opt-sub">${o.sub}</div></div></div>`).join('')}</div><div class="t1-feedback" id="t1fb" style="display:none"></div>`;
+}
+function t1pick(id){
+  const data=T1DATA[id];
+  document.querySelectorAll('#t1opts .t1-opt').forEach(el=>{
+    const oid=el.dataset.id,chk=el.querySelector('.t1-chk');
+    el.className='t1-opt';chk.textContent='';
+    if(oid===id){
+      if(data.type==='ok'){el.classList.add('correct');chk.textContent='✓';}
+      else if(data.type==='warn'){el.classList.add('risky');chk.textContent='!';}
+      else{el.classList.add('wrong');chk.textContent='✕';}
+    }else{el.classList.add('dim');}
+  });
+  const fb=document.getElementById('t1fb');
+  if(fb){fb.style.display='block';fb.className='t1-feedback fb-'+(data.type==='ok'?'ok':data.type==='warn'?'warn':'err');fb.innerHTML=data.msg;}
+  if(data.type==='ok'){
+    const pg=document.getElementById('p1');
+    if(pg&&!pg.classList.contains('done')){
+      pg.classList.add('done');
+      const btn=pg.querySelector('.btn-done');if(btn)btn.textContent='✓ Виконано';
+      S['d1']=true;sv();updateNav();
+    }
+  }
+}
+
+/* TASK 4 */
+const T4DATA={
+  lc:{type:'ok',  msg:'✅ <strong>Відмінний вибір!</strong> Line chart ідеальний для динаміки у часі. 5 регіонів — 5 ліній різного кольору, тренди за 12 місяців одразу видно.'},
+  gb:{type:'ok',  msg:'✅ <strong>Хороша альтернатива!</strong> Grouped bar chart зручний для порівняння регіонів у межах кожного місяця. Але лінії краще передають загальну динаміку.'},
+  hm:{type:'warn',msg:'⚠️ <strong>Умовно підходить.</strong> Heatmap на карті добре показує географічний розподіл, але не передає зміни у часі — основну задачу завдання не вирішує.'},
+  pc:{type:'err', msg:'❌ <strong>Не підходить.</strong> Кругова діаграма показує частки від цілого в один момент. Динаміку за 12 місяців по 5 регіонах передати неможливо.'}
+};
+function t4OptsHTML(){
+  const opts=[
+    {id:'lc',icon:'📈',title:'Line chart',        sub:'Динаміка за часом, кожен регіон — окрема лінія'},
+    {id:'gb',icon:'📊',title:'Grouped bar chart',  sub:'Порівняння регіонів по місяцях'},
+    {id:'hm',icon:'🗺️',title:'Heatmap на карті',   sub:'Географічний розподіл даних'},
+    {id:'pc',icon:'🥧',title:'Pie chart',           sub:'Частки від загального в один момент'},
+  ];
+  return `<div class="t1-opts" id="t4opts">${opts.map(o=>`<div class="t1-opt" data-id="${o.id}" onclick="t4pick('${o.id}')"><div class="t1-chk" id="t4chk-${o.id}"></div><div class="t1-opt-body"><div class="t1-opt-title">${o.icon} ${o.title}</div><div class="t1-opt-sub">${o.sub}</div></div></div>`).join('')}</div><div class="t1-feedback" id="t4fb" style="display:none"></div>`;
+}
+function t4pick(id){
+  const data=T4DATA[id];
+  document.querySelectorAll('#t4opts .t1-opt').forEach(el=>{
+    const oid=el.dataset.id,chk=el.querySelector('.t1-chk');
+    el.className='t1-opt';chk.textContent='';
+    if(oid===id){
+      if(data.type==='ok'){el.classList.add('correct');chk.textContent='✓';}
+      else if(data.type==='warn'){el.classList.add('risky');chk.textContent='!';}
+      else{el.classList.add('wrong');chk.textContent='✕';}
+    }else{el.classList.add('dim');}
+  });
+  const fb=document.getElementById('t4fb');
+  if(fb){fb.style.display='block';fb.className='t1-feedback fb-'+(data.type==='ok'?'ok':data.type==='warn'?'warn':'err');fb.innerHTML=data.msg;}
+  if(data.type==='ok'){
+    const pg=document.getElementById('p4');
+    if(pg&&!pg.classList.contains('done')){
+      pg.classList.add('done');
+      S['d4']=true;sv();updateNav();
+    }
+  }
+}
+
+/* TASK 5 PICK */
+const T5DATA={
+  rl:{type:'ok',  f:['Raleway','Lato'],           msg:'✅ <strong>Відмінний вибір!</strong> Raleway — геометричний, сучасний; Lato — нейтральний, читабельний. Класика EdTech: сильний контраст без зайвого.'},
+  ol:{type:'ok',  f:['Oswald','Lato'],            msg:'✅ <strong>Теж підходить!</strong> Oswald — конденсований, впевнений; Lato — збалансований. Чіткий контраст між заголовком і текстом.'},
+  pn:{type:'warn',f:['Playfair Display','Nunito'],msg:'⚠️ <strong>Красиво, але не для EdTech.</strong> Playfair Display надто журнальний, Nunito — надто м\'який. Разом виглядають як lifestyle-блог, не стартап.'},
+  dd:{type:'err', f:['DM Sans','Lato'],           msg:'❌ <strong>Слабкий вибір.</strong> Обидва нейтральні sans-serif без виразного характеру. Мало контрасту — пара "зливається" і не читається як система.'}
+};
+function t5pick(id){
+  const data=T5DATA[id];
+  const h=document.getElementById('t5h'),b=document.getElementById('t5b');
+  if(h)h.value=data.f[0];if(b)b.value=data.f[1];t5u();
+  document.querySelectorAll('#t5opts .t1-opt').forEach(el=>{
+    const oid=el.dataset.id,chk=el.querySelector('.t1-chk');
+    el.className='t1-opt';chk.textContent='';
+    if(oid===id){
+      if(data.type==='ok'){el.classList.add('correct');chk.textContent='✓';}
+      else if(data.type==='warn'){el.classList.add('risky');chk.textContent='!';}
+      else{el.classList.add('wrong');chk.textContent='✕';}
+    }else{el.classList.add('dim');}
+  });
+  const fb=document.getElementById('t5fb');
+  if(fb){fb.style.display='block';fb.className='t1-feedback fb-'+(data.type==='ok'?'ok':data.type==='warn'?'warn':'err');fb.innerHTML=data.msg;}
+  if(data.type==='ok'){
+    const pg=document.getElementById('p5');
+    if(pg&&!pg.classList.contains('done')){pg.classList.add('done');S['d5']=true;sv();updateNav();}
+  }
+}
+
+/* BUILD TIP CARDS */
+const TIPS={
+  1:[
+    {icon:'🎯',text:'Немає «ідеального» інструменту — є <strong>найкращий для конкретної задачі</strong> і контексту'},
+    {icon:'⏱️',text:'Час ≤ 1 год → <strong>Canva або Google Slides</strong>: шаблони без налаштувань'},
+    {icon:'👥',text:'<strong>Внутрішня аудиторія</strong> → лаконічність; клієнт або інвестор → якість дизайну'},
+    {icon:'📤',text:'Файл надсилається → <strong>PDF або PPT</strong>; спільний показ онлайн → Google Slides'},
+  ],
+  4:[
+    {icon:'📈',text:'<strong>Динаміка за 12 місяців</strong> → Line chart: кожен регіон — окрема лінія'},
+    {icon:'📊',text:'<strong>Порівняння регіонів</strong> у межах місяця → Grouped bar chart'},
+    {icon:'🗺️',text:'<strong>Географічний розподіл</strong> → Heatmap на карті регіонів'},
+    {icon:'⚠️',text:'Pie chart <strong>не підходить</strong> — не передає динаміку у часі'},
+  ],
+  6:[
+    {icon:'1️⃣',text:'<strong>Один слайд = одна ідея</strong>: три графіки → три окремих слайди'},
+    {icon:'📝',text:'Довгий текст → перемістіть у <strong>нотатки спікера</strong>'},
+    {icon:'📋',text:'Таблиця з 8+ рядками → <strong>окремий слайд</strong> або додаток'},
+    {icon:'✂️',text:'Залиште <strong>одну ключову цифру</strong> на слайді — для максимального акценту'},
+  ],
+  7:[
+    {icon:'✍️',text:'Замініть «тизерні» на <strong>інформативні заголовки: «Виручка +40% у Q3»</strong>'},
+    {icon:'💬',text:'Додайте <strong>текстовий контекст</strong> або нотатки під кожним слайдом'},
+    {icon:'🔗',text:'Вкажіть <strong>посилання на джерела</strong> та методологію даних'},
+    {icon:'📑',text:'Додайте <strong>зміст і нумерацію</strong> — документ має бути самодостатнім'},
+  ]
+};
+function tipHTML(t){
+  const tips=TIPS[t.id];if(!tips)return'';
+  return `<div class="tip-card">
+    <div class="tip-card-lbl">Ключові принципи</div>
+    ${tips.map(({icon,text})=>`<div class="tip-item"><div class="tip-icon">${icon}</div><div class="tip-text">${text}</div></div>`).join('')}
+  </div>`;
+}
+
+/* TASK 6 */
+function t6LeftHTML(){
+  const items=[
+    {id:'a',text:'Розмістити кожен графік на окремому слайді',ok:true},
+    {id:'b',text:'Перенести текстові абзаци у нотатки спікера',ok:true},
+    {id:'c',text:'Виділити таблицю на окремий слайд',ok:true},
+    {id:'d',text:'На кожному слайді залишити одну ключову цифру або висновок',ok:true},
+    {id:'e',text:'Дати кожному новому слайду короткий заголовок-висновок',ok:true},
+    {id:'f',text:'Зменшити шрифт, щоб усе помістилось на один слайд',ok:false},
+    {id:'g',text:'Об\'єднати всі три графіки в один великий інфографік',ok:false},
+  ];
+  return `<div class="t7-opts" id="t6opts">${items.map(i=>`<div class="t7-opt" data-id="${i.id}" data-ok="${i.ok}" onclick="t6tog('${i.id}')"><div class="t7-chk" id="t6c-${i.id}"></div><div class="t7-opt-text">${i.text}</div></div>`).join('')}</div>
+  <div class="t7-score" id="t6score"></div>`;}
+function t6tog(id){
+  const el=document.querySelector(`#t6opts [data-id="${id}"]`);if(!el)return;
+  const sc=document.getElementById('t6score');
+  if(sc&&sc.style.display!=='none'){
+    sc.style.display='none';
+    document.querySelectorAll('#t6opts .t7-opt').forEach(e=>{
+      e.classList.remove('r-ok','r-miss','r-bad');
+      const c=document.getElementById(`t6c-${e.dataset.id}`);
+      if(c)c.textContent=e.classList.contains('sel')?'✓':'';
+    });
+  }
+  const chk=document.getElementById(`t6c-${id}`);
+  const on=el.classList.toggle('sel');
+  if(chk)chk.textContent=on?'✓':'';
+}
+function t6check(){
+  const opts=document.querySelectorAll('#t6opts .t7-opt');
+  let ok=0,miss=0,bad=0;
+  opts.forEach(el=>{
+    const isOk=el.dataset.ok==='true',isSel=el.classList.contains('sel');
+    const chk=document.getElementById(`t6c-${el.dataset.id}`);
+    el.classList.remove('r-ok','r-miss','r-bad');
+    if(isOk&&isSel){el.classList.add('r-ok');if(chk)chk.textContent='✓';ok++;}
+    else if(isOk&&!isSel){el.classList.add('r-miss');if(chk)chk.textContent='○';miss++;}
+    else if(!isOk&&isSel){el.classList.add('r-bad');if(chk)chk.textContent='✕';bad++;}
+  });
+  const sc=document.getElementById('t6score');
+  if(sc){
+    sc.style.display='block';
+    if(ok===5&&bad===0){
+      sc.className='t7-score s-ok';
+      sc.innerHTML='✅ <strong>Ідеально!</strong> Ви правильно визначили всі дії для реструктуризації слайда.';
+    }else if(bad>0){
+      sc.className='t7-score s-err';
+      sc.innerHTML=`❌ <strong>${bad>1?'Зайві пункти':'Зайвий пункт'} серед обраних.</strong> ${miss>0?`Пропущено: ${miss}.`:''} Виділено жовтим — що треба було обрати.`;
+    }else{
+      sc.className='t7-score s-warn';
+      sc.innerHTML=`⚠️ <strong>Правильних: ${ok} з 5.</strong> Пропущені пункти виділено жовтим — оберіть і натисніть ще раз.`;
+    }
+  }
+  if(ok===5&&bad===0){
+    const pg=document.getElementById('p6');
+    if(pg&&!pg.classList.contains('done')){
+      pg.classList.add('done');
+      const btn=pg.querySelector('.btn-done');if(btn)btn.textContent='✓ Виконано';
+      S['d6']=true;sv();updateNav();
+    }
+  }
+}
+
+/* TASK 7 */
+function t7LeftHTML(){
+  const items=[
+    {id:'a',text:'Додати нотатки або текстовий контекст під кожним слайдом',ok:true},
+    {id:'b',text:'Замінити «тизерні» заголовки на інформативні',ok:true},
+    {id:'c',text:'Додати посилання на джерела та методологію',ok:true},
+    {id:'d',text:'Підписати всі графіки, таблиці та діаграми',ok:true},
+    {id:'e',text:'Додати зміст і нумерацію слайдів',ok:true},
+    {id:'f',text:'Скоротити кількість слайдів вдвічі',ok:false},
+    {id:'g',text:'Додати анімацію та ефекти переходів між слайдами',ok:false},
+  ];
+  return `<div class="t7-opts" id="t7opts">${items.map(i=>`<div class="t7-opt" data-id="${i.id}" data-ok="${i.ok}" onclick="t7tog('${i.id}')"><div class="t7-chk" id="t7c-${i.id}"></div><div class="t7-opt-text">${i.text}</div></div>`).join('')}</div>
+  <div class="t7-score" id="t7score"></div>`;}
+function t7tog(id){
+  const el=document.querySelector(`#t7opts [data-id="${id}"]`);if(!el)return;
+  const sc=document.getElementById('t7score');
+  if(sc&&sc.style.display!=='none'){
+    sc.style.display='none';
+    document.querySelectorAll('#t7opts .t7-opt').forEach(e=>{
+      e.classList.remove('r-ok','r-miss','r-bad');
+      const c=document.getElementById(`t7c-${e.dataset.id}`);
+      if(c)c.textContent=e.classList.contains('sel')?'✓':'';
+    });
+  }
+  const chk=document.getElementById(`t7c-${id}`);
+  const on=el.classList.toggle('sel');
+  if(chk)chk.textContent=on?'✓':'';
+}
+function t7check(){
+  const opts=document.querySelectorAll('#t7opts .t7-opt');
+  let ok=0,miss=0,bad=0;
+  opts.forEach(el=>{
+    const isOk=el.dataset.ok==='true',isSel=el.classList.contains('sel');
+    const chk=document.getElementById(`t7c-${el.dataset.id}`);
+    el.classList.remove('r-ok','r-miss','r-bad');
+    if(isOk&&isSel){el.classList.add('r-ok');if(chk)chk.textContent='✓';ok++;}
+    else if(isOk&&!isSel){el.classList.add('r-miss');if(chk)chk.textContent='○';miss++;}
+    else if(!isOk&&isSel){el.classList.add('r-bad');if(chk)chk.textContent='✕';bad++;}
+  });
+  const sc=document.getElementById('t7score');
+  if(sc){
+    sc.style.display='block';
+    if(ok===5&&bad===0){
+      sc.className='t7-score s-ok';
+      sc.innerHTML='✅ <strong>Ідеально!</strong> Ви визначили всі 5 необхідних змін для handout.';
+    }else if(bad>0){
+      sc.className='t7-score s-err';
+      sc.innerHTML=`❌ <strong>${bad>1?'Зайві пункти':'Зайвий пункт'} серед обраних.</strong> ${miss>0?`Пропущено ще: ${miss}.`:''} Виділено жовтим — що треба було обрати.`;
+    }else{
+      sc.className='t7-score s-warn';
+      sc.innerHTML=`⚠️ <strong>Правильних: ${ok} з 5.</strong> Пропущені пункти виділено жовтим — оберіть і натисніть ще раз.`;
+    }
+  }
+  if(ok===5&&bad===0){
+    const pg=document.getElementById('p7');
+    if(pg&&!pg.classList.contains('done')){
+      pg.classList.add('done');
+      const btn=pg.querySelector('.btn-done');if(btn)btn.textContent='✓ Виконано';
+      S['d7']=true;sv();updateNav();
+    }
+  }
+}
+
+/* BUILD PAGES */
+const slider=document.getElementById('slider');
+TASKS.forEach(t=>{
+  const done=!!S[`d${t.id}`],open=!!S[`o${t.id}`];
+  const pg=document.createElement('div');
+  pg.className='page'+(done?' done':'')+(open?' open':'');
+  pg.id=`p${t.id}`;
+  pg.style.setProperty('--ca',t.ca);
+  const _lx=t.id===1?t1OptsHTML():t.id===4?t4OptsHTML():t.id===6?t6LeftHTML():t.id===7?t7LeftHTML():t.ix==='t2'?t2LeftHTML():t.ix==='t3'?t3LeftHTML():t.ix==='t5'?t5LeftHTML():'';
+  const _isHint=t.ix==='t2';
+  const _isT3=t.ix==='t3';
+  const _isT7=t.id===7;
+  const _revLbl=_isHint?(open?'Сховати підказку':'Підказка →'):(open?'Сховати відповідь':'Показати відповідь');
+  const _badge=_isHint?'Підказка':'Рекомендована відповідь';
+  const _checkFn=t.ix==='t2'?'t2':t.ix==='t3'?'t3':t.id===6?'t6':t.id===7?'t7':'';
+  const _checkBtn=_checkFn?`<button class="btn-check" onclick="${_checkFn}check()">Перевірити →</button>`:'';
+  const _ca=(t.id===1||t.id===4||t.id===5)?'':`<div class="cactions">
+        ${_checkBtn}
+        ${(_isT3||_isT7||t.id===6)?'':`<button class="btn-rev" onclick="togA(${t.id})"><span class="lbl">${_revLbl}</span><i class="chv">▾</i></button>`}
+        <button class="btn-done" onclick="mkd(${t.id})">${done?'✓ Виконано':'Позначити виконаним'}</button>
+      </div>
+      ${(_isT3||_isT7||t.id===6)?'':`<div class="ans-wrap"><div class="ans-inner"><div class="ans-badge">${_badge}</div><div class="ans-text">${t.a}</div></div></div>`}`;
+  pg.innerHTML=`<div class="pcontent">
+    <div class="task-eyebrow"><span class="tn">ЗАВДАННЯ ${String(t.id).padStart(2,'0')}</span>${t.qt.toUpperCase()}</div>
+    <div class="col-left">
+      <div class="task-title">${t.title}</div>
+      <div class="qtext">${t.q}</div>
+      ${_lx}
+      ${_ca}
+    </div>
+    <div class="col-right">
+      ${t.ix ? ixHTML(t) : tipHTML(t)}
+      <div class="pghost">${String(t.id).padStart(2,'0')}</div>
+    </div>
+  </div>`;
+  slider.appendChild(pg);
+});
+
+/* BUILD DOTS */
+const ndots=document.getElementById('ndots');
+TASKS.forEach((t,i)=>{
+  const d=document.createElement('div');
+  d.className='ndot'+(i===0?' cur-dot':'')+(S[`d${t.id}`]?' done-dot':'');
+  d.id=`nd${i}`;
+  d.onclick=()=>goTo(i);
+  ndots.appendChild(d);
+});
+
+/* NAVIGATION */
+let cur=0;
+function go(dir){goTo(cur+dir);}
+function goTo(n){
+  if(n<0||n>=TASKS.length)return;
+  cur=n;
+  slider.style.transform=`translateX(calc(-${cur} * 100vw))`;
+  updateNav();
+  setTimeout(()=>{const pg=document.getElementById(`p${TASKS[cur].id}`);if(pg)pg.scrollTop=0;},50);
+}
+function updateNav(){
+  document.getElementById('nc').textContent=String(cur+1).padStart(2,'0');
+  document.getElementById('nbprev').disabled=cur===0;
+  document.getElementById('nbnext').disabled=cur===TASKS.length-1;
+  TASKS.forEach((t,i)=>{
+    const d=document.getElementById(`nd${i}`);if(!d)return;
+    d.className='ndot'+(i===cur?' cur-dot':'')+(S[`d${t.id}`]?' done-dot':'');
+  });
+  const n=TASKS.filter(t=>S[`d${t.id}`]).length;
+  document.getElementById('pdone').textContent=n;
+  document.getElementById('pfill').style.width=Math.round(n/7*100)+'%';
+}
+document.addEventListener('keydown',e=>{
+  if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+  if(e.key==='ArrowRight')go(1);
+  if(e.key==='ArrowLeft')go(-1);
+});
+
+/* TASK 2 */
+let wm=true;
+function rFill(id,v,mn,mx){const p=(v-mn)/(mx-mn)*100;const el=document.getElementById(id);if(el)el.style.background=`linear-gradient(90deg,#60A5FA ${p}%,rgba(0,0,0,.08) ${p}%)`;}
+function t2u(){
+  const ts=+document.getElementById('tr1').value,bs=+document.getElementById('tr2').value,lc=+document.getElementById('tr3').value;
+  const st=document.getElementById('st');if(st)st.style.fontSize=ts+'px';
+  const stxt=document.getElementById('stxt');if(stxt)stxt.style.fontSize=bs+'px';
+  for(let i=0;i<12;i++){const l=document.getElementById('sl'+i);if(l)l.classList.toggle('gone',i>=lc);}
+  const tv1=document.getElementById('tv1');if(tv1)tv1.textContent=ts+'px';
+  const tv2=document.getElementById('tv2');if(tv2)tv2.textContent=bs+'px';
+  const tv3=document.getElementById('tv3');if(tv3)tv3.textContent=lc+' рядк'+(lc===1?'ок':lc<5?'ки':'ів');
+  rFill('tr1',ts,10,40);rFill('tr2',bs,10,24);rFill('tr3',lc,2,12);
+  const sb=document.getElementById('t2score');if(sb&&sb.style.display!=='none')t2check();
+}
+function setCtrlVis(ci,si,ok,lbl){
+  const c=document.getElementById(ci);if(c)c.classList.toggle('ok',ok);
+  const s=document.getElementById(si);if(s){s.style.display='flex';s.className='ctrl-st '+(ok?'good':'bad');s.innerHTML=`<span>${ok?'✓':'✕'}</span> ${lbl}`;}
+}
+function t2check(){
+  const ts=+document.getElementById('tr1').value,bs=+document.getElementById('tr2').value,lc=+document.getElementById('tr3').value;
+  const f1=ts>=28,f2=bs>=18,f3=lc<=7,f4=!wm;
+  const sb=document.getElementById('t2score');if(sb)sb.style.display='flex';
+  const sc=[f1,f2,f3,f4].filter(Boolean).length;
+  const sn=document.getElementById('scn');if(sn){sn.textContent=sc+'/4';sn.className='score-big s'+sc;}
+  const msgs=['Нічого не виправлено — рухайте повзунки ↑','Ще '+(4-sc)+' помилки — продовжуйте!','Непогано! Ще трохи...','Залишилась одна помилка!','🎉 Слайд відремонтовано!'];
+  const sm=document.getElementById('scm');if(sm)sm.textContent=msgs[sc];
+  for(let i=0;i<4;i++){const d=document.getElementById('sd'+i);if(d)d.classList.toggle('lit',i<sc);}
+  const sl=document.getElementById('t2slide');if(sl)sl.classList.toggle('all-fixed',sc===4);
+  setCtrlVis('tc1','ts1',f1,f1?'ок':'замалий');setCtrlVis('tc2','ts2',f2,f2?'ок':'замалий');
+  setCtrlVis('tc3','ts3',f3,f3?'ок':'забагато');setCtrlVis('tc4','ts4',f4,f4?'замінено':'водяний знак');
+}
+function t2wm(){
+  wm=!wm;
+  const ph=document.getElementById('sph');if(ph)ph.classList.toggle('clean',!wm);
+  const wmEl=document.getElementById('swm');if(wmEl)wmEl.classList.toggle('gone',!wm);
+  const btn=document.getElementById('twb'),desc=document.getElementById('twd');
+  if(btn){btn.classList.toggle('on',!wm);btn.textContent=wm?'Замінити фото':'✓ Фото замінено';}
+  if(desc)desc.textContent=wm?'стокове з вотермарком':'безкоштовне (Unsplash)';
+  t2u();
+}
+
+/* TASK 3 */
+function isLight(h){const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return(r*.299+g*.587+b*.114)>140;}
+function t3u(){
+  const c1=document.getElementById('cp1')?.value||'#F5F5F5',c2=document.getElementById('cp2')?.value||'#1A365D',c3=document.getElementById('cp3')?.value||'#27AE60';
+  const h1=document.getElementById('ch1'),h2=document.getElementById('ch2'),h3=document.getElementById('ch3');
+  if(h1)h1.textContent=c1.toUpperCase();if(h2)h2.textContent=c2.toUpperCase();if(h3)h3.textContent=c3.toUpperCase();
+  const bg=document.getElementById('t3bg');if(bg)bg.style.background=c1;
+  const hdr=document.getElementById('t3hdr');if(hdr)hdr.style.background=c2;
+  const txc=isLight(c2)?'rgba(0,0,0,.8)':'#fff';
+  ['t3ht','t3hs','t3ovl'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.color=txc;});
+  ['tb1','tb2','tb3'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.color=c3;});
+  const tmc=isLight(c1)?c2:'#ddd';
+  ['tm1','tm2','tm3'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.color=tmc;});
+  const cta=document.getElementById('t3cta');if(cta){cta.style.background=c3;cta.style.color=isLight(c3)?'#1a1a2e':'#fff';}
+  const fb=document.getElementById('t3fb');if(fb&&fb.style.display!=='none')t3check();
+}
+function t3rst(){
+  const cp1=document.getElementById('cp1'),cp2=document.getElementById('cp2'),cp3=document.getElementById('cp3');
+  if(cp1)cp1.value='#F5F5F5';if(cp2)cp2.value='#1A365D';if(cp3)cp3.value='#27AE60';t3u();
+}
+function t3preset(c1,c2,c3){
+  const e1=document.getElementById('cp1'),e2=document.getElementById('cp2'),e3=document.getElementById('cp3');
+  if(e1)e1.value=c1;if(e2)e2.value=c2;if(e3)e3.value=c3;t3u();
+}
+function getLuminance(hex){
+  const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
+  const lin=c=>c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);
+  return 0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b);
+}
+function wcagContrast(h1,h2){
+  const l1=getLuminance(h1),l2=getLuminance(h2);
+  const hi=Math.max(l1,l2),lo=Math.min(l1,l2);
+  return (hi+0.05)/(lo+0.05);
+}
+function colorDist(h1,h2){
+  const rd=parseInt(h1.slice(1,3),16)-parseInt(h2.slice(1,3),16);
+  const gd=parseInt(h1.slice(3,5),16)-parseInt(h2.slice(3,5),16);
+  const bd=parseInt(h1.slice(5,7),16)-parseInt(h2.slice(5,7),16);
+  return Math.sqrt(rd*rd+gd*gd+bd*bd);
+}
+function t3check(){
+  const c1=document.getElementById('cp1')?.value||'#F5F5F5';
+  const c2=document.getElementById('cp2')?.value||'#1A365D';
+  const c3=document.getElementById('cp3')?.value||'#27AE60';
+  const cr=wcagContrast(c1,c2);
+  const lum=getLuminance(c1);
+  const d13=colorDist(c1,c3),d23=colorDist(c2,c3);
+  const ok1=cr>=4.5;
+  const ok2=lum>0.65||lum<0.15;
+  const ok3=d13>80&&d23>80;
+  const rows=[
+    {ok:ok1,ico:ok1?'✅':'❌',lbl:`Контраст фон/текст: ${cr.toFixed(1)}:1`,note:ok1?'Відповідає WCAG AA (≥ 4.5:1)':'Недостатній контраст — текст важко читати'},
+    {ok:ok2,ico:ok2?'✅':'⚠️',lbl:'Фон нейтральний',note:ok2?'Не конкурує з контентом слайда':'Надто насичений фон — відволікає від змісту'},
+    {ok:ok3,ico:ok3?'✅':'⚠️',lbl:'Акцент виразний',note:ok3?'Добре відрізняється від обох кольорів':'Акцент надто близький до фону або основного — загубиться'}
+  ];
+  const fb=document.getElementById('t3fb');
+  if(fb){
+    fb.style.display='block';
+    fb.innerHTML=rows.map(r=>`<div class="t3ci ${r.ok?'ok':r.ico==='❌'?'err':'warn'}"><div class="t3ci-ico">${r.ico}</div><div><strong>${r.lbl}</strong><br><span style="font-size:11.5px;color:var(--dim)">${r.note}</span></div></div>`).join('');
+  }
+  if(ok1&&ok2&&ok3){
+    const pg=document.getElementById('p3');
+    if(pg&&!pg.classList.contains('done')){
+      pg.classList.add('done');
+      const btn=pg.querySelector('.btn-done');if(btn)btn.textContent='✓ Виконано';
+      S['d3']=true;sv();updateNav();
+    }
+  }
+}
+
+/* TASK 5 */
+const FNOTES={'Raleway|Lato':'Класика EdTech: геометрія + нейтральний ✓','Raleway|Nunito':'Дружня сучасна пара для освіти ✓','Raleway|Montserrat':'Схожий характер — контраст слабший','Playfair Display|Lato':'Елегантна editorial пара','Playfair Display|Nunito':'Класика + м\'якість, не типово для EdTech','Montserrat|Lato':'Надійна ділова пара, але не характерна','Oswald|Lato':'Чіткий контраст: конденсований + читабельний ✓','Oswald|Nunito':'Нестандартна цікава пара ✓','DM Sans|Lato':'Обидва нейтральні — мало контрасту','DM Sans|Nunito':'М\'яко і доступно, але схожі'};
+function t5u(){
+  const hf=document.getElementById('t5h')?.value||'Raleway',bf=document.getElementById('t5b')?.value||'Lato';
+  const fph=document.getElementById('fph'),fpb=document.getElementById('fpb');
+  if(fph)fph.style.fontFamily=`'${hf}',serif`;if(fpb)fpb.style.fontFamily=`'${bf}',sans-serif`;
+  const note=FNOTES[hf+'|'+bf]||`Пара: ${hf} + ${bf}`;
+  const fn=document.getElementById('fnote');if(fn){fn.textContent=note;fn.className='font-note'+(note.includes('✓')?' good':'');}
+}
+
+/* INIT */
+setTimeout(()=>{
+  if(document.getElementById('tr1')){rFill('tr1',14,10,40);rFill('tr2',12,10,24);rFill('tr3',12,2,12);}
+  t3u();t5u();
+},100);
+
+/* ACTIONS */
+function togA(id){
+  const pg=document.getElementById(`p${id}`);
+  const o=pg.classList.toggle('open');
+  const isHint=TASKS.find(t=>t.id===id)?.ix==='t2';
+  const lbl=pg.querySelector('.lbl');
+  if(lbl)lbl.textContent=o?(isHint?'Сховати підказку':'Сховати відповідь'):(isHint?'Підказка →':'Показати відповідь');
+  S[`o${id}`]=o;sv();
+}
+function mkd(id){
+  const pg=document.getElementById(`p${id}`);
+  const d=pg.classList.toggle('done');
+  pg.querySelector('.btn-done').textContent=d?'✓ Виконано':'Позначити виконаним';
+  S[`d${id}`]=d;sv();updateNav();
+  if(d&&TASKS.filter(t=>S[`d${t.id}`]).length===7)setTimeout(()=>{document.getElementById('celeb').classList.add('show');burst();},350);
+}
+
+/* CONFETTI */
+function burst(){
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cs=['#FF6366','#60A5FA','#FBBF24','#A78BFA','#34D399','#FB923C','#F472B6'];
+  const ps=Array.from({length:150},()=>({x:Math.random()*cv.width,y:-20-Math.random()*80,r:Math.random()*5+2.5,c:cs[Math.floor(Math.random()*cs.length)],vx:(Math.random()-.5)*4,vy:Math.random()*3.5+1.5,a:Math.random()*360,va:(Math.random()-.5)*6,rect:Math.random()>.45}));
+  let f=0;
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    const al=Math.max(0,1-f/190);
+    ps.forEach(p=>{ctx.save();ctx.globalAlpha=al;ctx.translate(p.x,p.y);ctx.rotate(p.a*Math.PI/180);ctx.fillStyle=p.c;if(p.rect)ctx.fillRect(-p.r,-p.r*.5,p.r*2,p.r);else{ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fill();}ctx.restore();p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.vy+=.06;});
+    f++;if(f<230)requestAnimationFrame(draw);else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+</script>
+</body>
+</html>
